@@ -11,4 +11,5 @@
 ### Contribuire
 
 * [Prima di Tutto...](Contribuire)
+* [Chi fa Cosa?](Chi-Fa-Cosa%3F)
 * [Cosa c'è da Fare](Cosa-c'è-da-Fare)
