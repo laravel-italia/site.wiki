@@ -1,5 +1,3 @@
-## Installazione
-
 Per l'installazione in locale, la cosa migliore da fare è usare [Homestead Improved](https://github.com/Swader/homestead_improved), un'ottima versione modificata di Laravel Homestead ancora più semplice da usare di quella "classica".
 
 Clona nella cartella del progetto (generalmente "Project") il [repository](https://github.com/laravel-italia/site).
