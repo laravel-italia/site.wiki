@@ -1,6 +1,6 @@
 L'idea è quella di tenere un livello di qualità del codice sempre alto o comunque consistente. Di conseguenza, ci sono alcune cose da tenere a mente.
 
-**Questo elenco verrà sicuramente aggiornato, procedendo con i lavori.**
+**Questa pagina verrà sicuramente aggiornata, procedendo con i lavori.**
 
 ## Su Github
 
