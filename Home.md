@@ -2,4 +2,4 @@ Benvenuto nella Wiki di Laravel-Italia! Se sei qui è perché probabilmente ti s
 
 Buon divertimento!
 
-Se vuoi **contribuire al progetto**, [dai un'occhiata qui per capire come fare](Vuoi%20Contribuire%3F).
+Se vuoi **contribuire al progetto**, [inizia da qui](Contribuire).
