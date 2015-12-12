@@ -46,3 +46,5 @@ $ phpunit # avvia tutti i test
 $ phpunit --testsuite="Unit" # avvia gli unit test
 $ phpunit --testsuite="Integration" # avvia gli integration test
 ```
+
+*Nota: se usi Homestead Improved, il file yaml di configurazione crea automaticamente un database separato per i test, chiamato appunto `laravelitalia_test`.* Assicurati di crearlo prima di avviare i test.
