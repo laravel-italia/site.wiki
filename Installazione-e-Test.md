@@ -22,10 +22,6 @@ sites:
 databases:
     - laravelitalia
     - laravelitalia_test
-
-variables:
-    - key: APP_ENV
-      value: local
 ```
 
 A questo punto, da linea di comando esegui...
