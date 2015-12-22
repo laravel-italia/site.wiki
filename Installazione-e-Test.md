@@ -24,7 +24,7 @@ databases:
     - laravelitalia_test
 ```
 
-A questo punto, da linea di comando esegui...
+Rimuovi tutto il resto, non ti servirà. A questo punto, da linea di comando esegui...
 
 ```bash
 $ composer install
