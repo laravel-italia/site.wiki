@@ -48,6 +48,14 @@ $article->body = "Bla bla bla...";
 
 e nulla di più.
 
+### Observer
+
+A volte si verificano delle situazioni in cui, a fronte di un certo evento, bisogna effettuare una certa operazione.
+
+Un esempio classico: i thread del forum hanno uno o più tag ad essi associati. Un tag viene cancellato, e con esso bisogna cancellare tutti i post che hanno SOLO quel tag associato (che, quindi, rimarrebbero senza alcuna associazione).
+
+Un Observer serve esattamente a questo. Possono essere trovati tutti in `app/Entities/Observers`.
+
 ### Factory
 
 Una factory si occupa di creare un model e restituirne l'istanza. Attenzione: non si occupa di salvarlo sul database. Tutto quello che fa è realizzare l'istanza, prendendo alcuni parametri in input. La scelta dei parametri non è casuale: rispecchia perfettamente le esigenze del sito stesso. Fa esattamente quello che deve fare, senza aggiungere fronzoli inutili e senza far mancare nulla.
