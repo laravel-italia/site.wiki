@@ -1,33 +1,63 @@
-Laravel-Italia.it 3.0 presenta una struttura ben definita, che non lascia molto spazio (per scelta) ad interpretazioni eccessivamente libere e quindi sporche.
+Nel realizzare la nuova versione del portale, ho tenuto innanzitutto in considerazione la necessità di avere un codice pulito, testato e funzionante. Per portare questo ordine ho diviso le responsabilità in modo tale da permettere, ad ogni classe, di effettuare una cosa, ed una soltanto.
 
-* Controller;
-* FormRequest;
-* Repository;
-* Factory;
-* Services;
-* Model;
+In questa pagina cercherò di spiegare al meglio come ho proceduto, e che ragionamento di base ho fatto per arrivare a quello che vedete.
 
-## Controller
+## Ad Ognuno il Suo
 
-Il controller non fa altro che eseguire una logica specifica collegata ad una route.
+In un'applicazione basilare si tende, spesso, a delegare tutto al model. Il model crea l'istanza, si occupa della modifica, cancella, e così via... Tuttavia, non è l'approccio giusto in molti casi, incluso questo. Ho deciso quindi di creare vari tipi di classi, ognuno con la propria responsabilità.
 
-## FormRequest
+Nel codice di Laravel-Italia troverete svariate classi. Ognuna di queste classi ha una certa responsabilità, e questa responsabilità può essere facilmente compresa dal proprio nome.
 
-Una FormRequest ha lo specifico compito di gestire la validazione di una certa richiesta. Se la richiesta è effettivamente valida, allora si può procedere.
+Iniziamo da una classe che già conosciamo.
 
-## Repository
+### Model
 
-Il repository si occupa della persistenza di un model, sia in fase di recupero dati che in fase di salvataggio di questi. Generalmente, il suo scopo è duplice:
+I model, in questo progetto, vengono sollevati da quasi tutti i loro incarichi. Sono delle entità, e contengono dei dati. Non capiterà mai di richiamare un model per salvare dei dati direttamente sul database, così come non creeremo mai un nuovo record usando il metodo `save()` da un punto qualsiasi a nostro piacimento.
 
-* prendere in input un Model e salvarlo, in caso di persistenza;
-* prendere in input una serie di informazioni e restituire uno o più Model (Collection), in caso di recupero;
+Il model, a volte, può implementare alcune logiche internamente, se queste coinvolgono solo l'entità stessa. Ad esempio, si veda il metodo `publish()` della classe `Article`.
 
-## Factory
+```php
+/**
+ * @param $publicationDate
+ */
+ public function publish($publicationDate)
+ {
+     $this->published_at = $publicationDate;
+ }
+```
 
-Le factory hanno lo scopo di costruire in modo complesso e completo i vari model da usare all'interno del sistema. Tutte le logiche di creazione di un nuovo model vengono centralizzate in un factory, mai altrove.
+oppure, il metodo `isPublished` della stessa classe.
 
-## Model
+```php
+/**
+ * @return bool
+ */
+public function isPublished()
+{
+    return !is_null($this->published_at);
+}
+```
 
-Il model è l'entità vera e propria. Non viene mai direttamente usata nel codice per operazioni di insert, update o delete. A questo ci pensa il repository. Se possibile,  il model ingloba alcune piccole logiche nel momento in cui queste siano strettamente legate al model stesso e a nessun altro.
+Le logiche, seppur minime, ci sono.
 
-Esempio: il metodo `setNewPassword` del model `User`, oppure `confirm()` sempre della stessa classe.
+In altri casi è necessario solo un semplice assegnamento di una proprietà. Rimanendo sull'esempio dell'articolo, nel caso in cui ci sia il bisogno di modificare il corpo di questo, basterà un semplice
+
+```php
+$article->body = "Bla bla bla...";
+```
+
+e nulla di più.
+
+### Factory
+
+Una factory si occupa di creare un model e restituirne l'istanza. Attenzione: non si occupa di salvarlo sul database. Tutto quello che fa è realizzare l'istanza, prendendo alcuni parametri in input. La scelta dei parametri non è casuale: rispecchia perfettamente le esigenze del sito stesso. Fa esattamente quello che deve fare, senza aggiungere fronzoli inutili e senza far mancare nulla.
+
+### Repository
+
+Il repository è la classe che si occupa di interagire con il livello sottostante, quello di persistenza. Nel caso specifico di Laravel-Italia, con un database MySQL. Il repository è una sorta di "scatola magica" che "trasforma" un model in record sul database, e viceversa. I repository hanno una serie di metodi che permettono questo lavoro di trasformazione in modo molto vicino alle necessità del sito. Anche in questo caso, non ci saranno mai metodi di troppo, o in difetto.
+
+### Controller e FormRequest
+
+Qui non ci "inventiamo" nulla di nuovo. I Controller e le FormRequest esistono già in Laravel, e qui vengono usati come ci si aspetta.
+
+Il controller non esegue altro che una certa logica relativa ad una certa route. La form request, invece, si occupa essenzialmente della validazione di una certa richiesta. Una richiesta può essere l'aggiunta di un nuovo articolo, l'aggiunta di una nuova serie, o il salvataggio di modifiche ad una categoria.
