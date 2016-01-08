@@ -27,7 +27,13 @@ databases:
 Rimuovi tutto il resto, non ti servirà. A questo punto, da linea di comando esegui...
 
 ```bash
+# per installare le dipendenze...
 $ composer install
+
+# per installare gli asset...
+$ bower install
+
+# per configurare il database...
 $ php artisan migrate
 ```
 
