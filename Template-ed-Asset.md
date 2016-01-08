@@ -15,3 +15,10 @@ Avrai notato che ogni view deriva da un'altra, principale. La puoi trovare in `r
 * `menu.blade.php`, contenente il menu presente nella sidebar;
 * `messages.blade.php`, contenente tutti vari layout da usare per mostrare le varie comunicazioni all'utente. Dagli errori ai messaggi di conferma;
 
+## Altri Dettagli
+
+### Editor Markdown
+
+Per la stesura di articoli, così come nel forum, viene usato il markdown come linguaggio di formattazione dei testi. Per questo motivo, ho deciso di cercare un editor più convincente e comodo del precedente.
+
+Ho trovato [https://github.com/NextStepWebs/simplemde-markdown-editor](https://github.com/NextStepWebs/simplemde-markdown-editor), semplice ma decisamente soddisfacente ed adatto allo scopo.
