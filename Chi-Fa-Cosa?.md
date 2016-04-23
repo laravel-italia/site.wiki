@@ -60,6 +60,22 @@ Un Observer serve esattamente a questo. Possono essere trovati tutti in `app/Ent
 
 Una factory si occupa di creare un model e restituirne l'istanza. Attenzione: non si occupa di salvarlo sul database. Tutto quello che fa è realizzare l'istanza, prendendo alcuni parametri in input. La scelta dei parametri non è casuale: rispecchia perfettamente le esigenze del sito stesso. Fa esattamente quello che deve fare, senza aggiungere fronzoli inutili e senza far mancare nulla.
 
+**Nota:** non sempre, per ogni model, c'è una factory che si occupa di crearne l'istanza adatta. In caso di situazioni regolari e di semplici assegnamenti di valori, infatti, è stato predisposto un metodo statico all'interno del model che si occupa del lavoro di costruzione.
+
+Esempio: `createFromName` in `Tag`.
+
+```php
+public static function createFromName($name)
+{
+    $tag = new self();
+
+    $tag->name = $name;
+    $tag->slug = Str::slug($tag->name);
+
+    return $tag;
+}
+```
+
 ### Repository
 
 Il repository è la classe che si occupa di interagire con il livello sottostante, quello di persistenza. Nel caso specifico di Laravel-Italia, con un database MySQL. Il repository è una sorta di "scatola magica" che "trasforma" un model in record sul database, e viceversa. I repository hanno una serie di metodi che permettono questo lavoro di trasformazione in modo molto vicino alle necessità del sito. Anche in questo caso, non ci saranno mai metodi di troppo, o in difetto.
