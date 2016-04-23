@@ -54,7 +54,7 @@ A volte si verificano delle situazioni in cui, a fronte di un certo evento, biso
 
 Un esempio classico: i thread del forum hanno uno o più tag ad essi associati. Un tag viene cancellato, e con esso bisogna cancellare tutti i post che hanno SOLO quel tag associato (che, quindi, rimarrebbero senza alcuna associazione).
 
-Un Observer serve esattamente a questo. Possono essere trovati tutti in `app/Entities/Observers`.
+Un Observer serve esattamente a questo. Possono essere trovati tutti in `app/Domain/Observers`.
 
 ### Factory
 
