@@ -55,4 +55,4 @@ Tutto il codice relativo a quest'area si può trovare nei seguenti model:
 * _Media_;
 * _Series_;
 
-ed in tutti i repository, factory, observer e relativi test correlati.
+ed in tutti i repository, observer e relativi test correlati.
