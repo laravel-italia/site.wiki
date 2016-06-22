@@ -5,15 +5,12 @@
 * [Installazione e Test](Installazione-e-Test)
 * [Template ed Asset](Template-ed-Asset)
 
-### Aree
+### Implementazione
 
-* [Area Utente](Area-Utente)
-* [Area Pubblicazioni](Area-Pubblicazioni)
-* [Area Forum](Area-Forum)
-
-### Servizi Aggiuntivi
-
-* _da fare..._
+* [Introduzione](Introduzione)
+* [Scelte Progettuali](Scelte-Progettuali)
+* [I Controller](I-Controller)
+* [I Repository](I-Repository)
 
 ### Contribuire
 
