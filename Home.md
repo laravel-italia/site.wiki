@@ -4,7 +4,7 @@ Se sei qui è perché probabilmente ti sei interessato al codice del progetto e 
 
 Inizia dal menu laterale con le pagine in Quickstart, come [quella dedicata all'installazione ed esecuzione dei test](Installazione-e-Test). Troverai tutto il necessario a far partire Laravel-Italia.it sul tuo computer, ed iniziare a sperimentare!
 
-Sotto "Aree", invece, troverai un po' di analisi che spiega, in modo più chiaro possibile, come funziona il sito e l'insieme dei servizi che lo compongono. Per comodità, è stato diviso tutto in tre aree: [Area Utente](Area-Utente), [Area Pubblicazioni](Area-Pubblicazioni) ed [Area Forum](Area-Forum).
+Se vuoi avere qualche nozione sulla genesi del progetto e la sua storia, [guarda la pagina "Introduzione"](Introduzione). Se vuoi sapere qualcosa di più, invece, sulle scelte progettuali in linea generale, [vai a dare un'occhiata alla pagina "Scelte Progettuali"](Scelte-Progettuali).
 
 Infine, in "Contribuire", troverai alcune pagine dedicate ad alcune spiegazioni in caso tu voglia iniziare a contribuire al progetto. Convenzioni, la lista delle cose da fare ed anche una pagina dedicata a quali oggetti usare per un certo scopo, e quali no. Interessato? [Comincia da qui](Contribuire).
 
