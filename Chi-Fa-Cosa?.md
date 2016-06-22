@@ -2,19 +2,19 @@ Nel realizzare la nuova versione del portale, ho tenuto innanzitutto in consider
 
 In questa pagina cercherò di spiegare al meglio come ho proceduto, e che ragionamento di base ho fatto per arrivare a quello che vedete.
 
-## Ad Ognuno il Suo
+## Ad Ognuno il Suo Compito!
 
-In Laravel ma non solo, soprattutto in un'applicazione basilare, si tende spesso a delegare tutto al model oppure ai controller. "Fat models, skinny controllers" e viceversa insomma. Tuttavia, non è l'approccio giusto in molti casi, incluso questo. Ho deciso quindi di creare vari tipi di classi, ognuno con la propria responsabilità.
+In Laravel ma non solo, soprattutto in un'applicazione basilare, si tende spesso a **delegare tutto al model oppure ai controller**. "Fat models, skinny controllers" e viceversa insomma. Tuttavia, non è l'approccio giusto in molti casi, incluso questo. Ho deciso quindi di creare vari tipi di classi, ognuno con la propria responsabilità.
 
 Nel codice di Laravel-Italia troveremo svariate classi. Ognuna di queste classi ha una certa responsabilità, e questa responsabilità può essere facilmente compresa dal proprio nome.
 
-Iniziamo da una classe che già conosciamo.
+Iniziamo da un tipo di classe che già conosciamo.
 
 ### Model
 
-I model, in questo progetto, vengono sollevati da quasi tutti i loro incarichi. Sono delle entità, e contengono dei dati. Non capiterà mai di richiamare un model per salvare dei dati direttamente sul database, così come non creeremo mai un nuovo record usando il metodo `save()` da un punto qualsiasi a nostro piacimento.
+I model, in questo progetto, vengono sollevati da quasi tutti i loro incarichi rispetto a quella che è la "normalità". Sono delle entità. Non capiterà mai di richiamare un model per salvare dei dati direttamente sul database, così come non creeremo mai un nuovo record usando il metodo `save()` da un punto qualsiasi dell'applicazione, a nostro piacimento.
 
-Il model, a volte, può implementare alcune logiche internamente, se queste coinvolgono SOLO l'entità stessa. Ad esempio, si veda il metodo `publish()` della classe `Article`.
+Ad ogni modo, i model che vedremo in giro nel codice, a volte, potranno implementare comunque alcune logiche di base, se queste coinvolgono SOLO l'entità stessa. Ad esempio, si veda il metodo `publish()` della classe `Article`.
 
 ```php
 /**
@@ -38,7 +38,7 @@ public function isPublished()
 }
 ```
 
-Un po' di logica quindi, seppur minima, c'è.
+Un po' di logica quindi, seppur minima, c'è. Da notare comunque che si tratta di logica di business: il metodo `save()` non verrà comunque richiamato dopo la pubblicazione, ma poco dopo sul repository degli articoli. Poco più in basso, una spiegazione di cosa sono i repository.
 
 In altri casi è necessario solo un semplice assegnamento di una proprietà. Rimanendo sull'esempio dell'articolo, nel caso in cui ci sia il bisogno di modificare il corpo di questo, basterà un semplice
 
@@ -84,7 +84,7 @@ Inoltre, i repository spesso espongono dei metodi che effettuano delle operazion
 
 ### Comandi
 
-In alcune situazioni sono stati implementati dei comandi. Ma cosa sono i comandi, e come funzionano?
+In alcune situazioni sono stati implementati dei comandi. **Ma cosa sono i comandi, e come funzionano?**
 
 Un comando non è altro che una semplice classe che rappresenta una specifica azione. Ad esempio, è possibile trovare nella nostra codebase un comando chiamato `AssignRoleToUserCommand`. Cosa fa? Semplice: rappresenta l'assegnazione di un certo ruolo ad un certo utente.
 
@@ -98,7 +98,7 @@ Se vuoi saperne di più, [ne ho parlato in modo abbastanza esaustivo qui](http:/
 
 Qui non ci "inventiamo" nulla di nuovo. I Controller e le FormRequest esistono già in Laravel, e qui vengono usati come ci si aspetta.
 
-Il controller non esegue altro che una certa logica relativa ad una certa route. La form request, invece, si occupa essenzialmente della validazione di una certa richiesta. Una richiesta può essere l'aggiunta di un nuovo articolo, l'aggiunta di una nuova serie, o il salvataggio di modifiche ad una categoria.
+Il controller non esegue altro che una certa logica relativa ad una certa route. La form request, invece, si occupa essenzialmente della validazione di una certa richiesta. Una richiesta può riguardare l'aggiunta di un nuovo articolo, l'aggiunta di una nuova serie, o il salvataggio di modifiche ad una categoria.
 
 > Nota: come già successo per i Repository, ogni singolo controller è stato commentato in ogni suo metodo per una maggiore facilità di comprensione. Partire dal file `app/Http/routes.php` e risalire al rispettivo controller/action può essere un ottimo punto di inizio per comprendere al meglio il sistema.
 
