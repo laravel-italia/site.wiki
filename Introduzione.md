@@ -1,6 +1,6 @@
-**In principio... era Wordpress.**
-
 ## Ieri
+
+**In principio... era Wordpress.**
 
 Ebbene si: alcuni già lo sanno, altri no, ma **la prima versione di Laravel-Italia.it era scritta in Wordpress**.
 
