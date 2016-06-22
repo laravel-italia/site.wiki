@@ -1,4 +1,4 @@
-Dopo aver visto [cosa è stato tenuto fuori e cosa no](Scelte-Progettuali) in questa ultima versione di Laravel-Italia, tocca analizzare un po' nel dettaglio le varie funzionalità implementate.
+Dopo aver visto [cosa è stato tenuto fuori e cosa no](Scelte-Progettuali) in questa ultima versione di Laravel-Italia, tocca analizzare un po' nel dettaglio le varie funzionalità implementate. Prima di differenziare però il sito dal suo pannello di controllo (le due macro aree), analizziamo i due atomi fondamentali, alla base di tutto.
 
 ## L'Utente
 
@@ -7,16 +7,16 @@ Fino ad oggi, in Laravel-Italia per "utente" si consideravano due figure:
 * l'utente "amministratore", che scriveva e pubblicava articoli;
 * l'utente "del forum", cioè che scriveva sul forum e partecipava alla vita dei vari topic;
 
-Delegando a Discourse la gestione del forum, le cose ovviamente sono cambiate. Da adesso, infatti, come "utente" si identifica esclusivamente chi ha accesso al pannello di controllo del sito, per scrivere articoli ed effettuare altre operazioni.
+Delegando a Discourse la gestione del forum, le cose ovviamente sono cambiate. Gli utenti del forum saranno infatti gestiti da Discourse stesso, e saranno separati da quelli del sito. Identificheremo come utente esclusivamente chi ha accesso al pannello di controllo, per scrivere articoli ed effettuare altre operazioni riservate.
 
 C'è da dire però che è rimasta una differenziazione di ruoli. Infatti, un utente potrà essere:
 
-* Amministratore, avendo il completo controllo dell'applicazione;
-* Editor, avendo la possibilità di scrivere degli articoli (ma non mandarli in pubblicazione) e caricare dei media;
+* **Amministratore**, avendo il completo controllo dell'applicazione;
+* **Editor**, avendo la possibilità di scrivere degli articoli (ma non mandarli in pubblicazione) e caricare dei media;
 
 Insomma, l'Editor sarà una sorta di amministratore con un set di permessi ristretti.
 
-Inoltre, dal pannello di controllo stesso sarà possibile invitare un nuovo editor a partecipare specificando il suo nome ed indirizzo email. Il resto verrà gestito automaticamente, attraverso l'invio di una mail con le istruzioni riguardanti la procedura di completamento dell'iscrizione e conferma dell'account.
+Inoltre, dal pannello di controllo stesso sarà possibile **invitare un nuovo editor** a partecipare specificando il suo nome ed indirizzo email. Il resto verrà gestito automaticamente, attraverso l'invio di una mail con le istruzioni riguardanti la procedura di completamento dell'iscrizione e conferma dell'account.
 
 ## Gli Articoli
 
@@ -29,6 +29,10 @@ Esattamente come avveniva per la versione precedente, ogni articolo dovrà esser
 ## Il Sito
 
 Gli utenti e gli articoli sono quindi le unità fondamentali di tutto il lavoro. Partendo da questa base adesso posso passare a delinare quelle che sono le funzionalità del sito, prima ancora di quelle del pannello di amministrazione.
+
+![](images/home-page.png)
+
+*Uno "scorcio" della nuova homepage.*
 
 Il lettore potrà accedere a diverse pagine:
 
@@ -56,6 +60,10 @@ Route::get('/', 'FrontController@getIndex');
 ## Il Pannello di Amministrazione
 
 Il pannello di amministrazione del sito, raggiungibile da `/admin`, è il centro di comando da cui gli amministratori e gli editor lavorano. Da qui si scrivono infatti gli articoli, si caricano i media e si gestiscono gli altri utenti.
+
+![](images/articoli.png)
+
+*La pagina dell'elenco degli articoli, nel pannello di amministrazione.*
 
 Più nello specifico, ecco quali sono le funzionalità implementate al momento:
 
