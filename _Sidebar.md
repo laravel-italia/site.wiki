@@ -9,6 +9,7 @@
 
 * [Introduzione](Introduzione)
 * [Scelte Progettuali](Scelte-Progettuali)
+* [Funzionalità](Funzionalità)
 * [I Controller](I-Controller)
 * [I Repository](I-Repository)
 
