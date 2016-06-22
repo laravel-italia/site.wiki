@@ -46,9 +46,6 @@ Infine, sono state predisposte delle pagine personalizzate per l'errore 404 (pag
 **Tutta la logica del front del sito è compresa in un solo controller, `app/Http/Controllers/FrontController.php`, vista la semplicità delle operazioni che implementa. Dal file `app/Http/routes.php`:**
 
 ```php
-
-...
-
 Route::get('articoli/{slug}', 'FrontController@getArticle');
 Route::get('articoli', 'FrontController@getArticles');
 Route::get('serie/{slug}', 'FrontController@getSeriesFirstArticle');
@@ -80,6 +77,4 @@ Route::group(['prefix' => 'admin', 'namespace' => 'Admin'], function () {
     Route::controller('users', 'UserController');
     Route::controller('/', 'MainController');
 });
-
-...
 ```
