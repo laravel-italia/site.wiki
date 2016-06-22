@@ -33,3 +33,5 @@ $ phpunit # avvia tutti i test
 $ phpunit --testsuite="Unit" # avvia gli unit test
 $ phpunit --testsuite="Integration" # avvia gli integration test
 ```
+
+In futuro non mi dispiacerebbe creare qualche test sull'interfaccia, per assicurarmi di volta in volta che le nuove aggiunte non vadano a rompere ciò che già esiste. Aggiornerò questa pagina in caso di sviluppi.
