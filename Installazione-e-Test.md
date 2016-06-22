@@ -14,19 +14,19 @@ sites:
       to: /home/vagrant/Code/Project/public
 ```
 
-A questo punto, da linea di comando esegui...
+Dopo aver avviato la macchina ed effettuato l'accesso al suo interno via SSH (con `vagrant ssh`), da linea di comando esegui...
 
 ```bash
 tools/install
 ```
 
-ed aspetta qualche minuto. Questo tool da linea di comando preparerà tutto l'ambiente di sviluppo ed installerà le dipendenze necessarie, che si tratti di PHP (con Composer) che JS (con Bower).
+ed aspetta qualche minuto. Questo tool da linea di comando preparerà tutto l'ambiente di sviluppo ed installerà le dipendenze necessarie, con Composer ed NPM. Infine, eseguirà `gulp` per compilare gli asset da usare nel frontend del sito.
 
-Giusto un paio di minuti e via! La tua copia in locale di Laravel-Italia è pronta per essere usata.
+Et voilà! La tua copia in locale di Laravel-Italia è pronta per essere usata.
 
 ## Testing
 
-Il progetto conta un bell'insieme di test per verificare che tutto funzioni correttamente. Per avviarli, usa i seguenti comandi:
+Il progetto conta svariati test per verificare che tutto funzioni correttamente. Al momento sono disponibili degli unit test dei singoli componenti ed alcuni integration test. Per avviarli, usa i seguenti comandi:
 
 ```bash
 $ phpunit # avvia tutti i test
