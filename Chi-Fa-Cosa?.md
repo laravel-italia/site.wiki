@@ -4,9 +4,9 @@ In questa pagina cercherò di spiegare al meglio come ho proceduto, e che ragion
 
 ## Ad Ognuno il Suo
 
-In un'applicazione basilare si tende, spesso, a delegare tutto al model. Il model crea l'istanza, si occupa della modifica, cancella, e così via... Tuttavia, non è l'approccio giusto in molti casi, incluso questo. Ho deciso quindi di creare vari tipi di classi, ognuno con la propria responsabilità.
+In Laravel ma non solo, soprattutto in un'applicazione basilare, si tende spesso a delegare tutto al model oppure ai controller. "Fat models, skinny controllers" e viceversa insomma. Tuttavia, non è l'approccio giusto in molti casi, incluso questo. Ho deciso quindi di creare vari tipi di classi, ognuno con la propria responsabilità.
 
-Nel codice di Laravel-Italia troverete svariate classi. Ognuna di queste classi ha una certa responsabilità, e questa responsabilità può essere facilmente compresa dal proprio nome.
+Nel codice di Laravel-Italia troveremo svariate classi. Ognuna di queste classi ha una certa responsabilità, e questa responsabilità può essere facilmente compresa dal proprio nome.
 
 Iniziamo da una classe che già conosciamo.
 
@@ -14,7 +14,7 @@ Iniziamo da una classe che già conosciamo.
 
 I model, in questo progetto, vengono sollevati da quasi tutti i loro incarichi. Sono delle entità, e contengono dei dati. Non capiterà mai di richiamare un model per salvare dei dati direttamente sul database, così come non creeremo mai un nuovo record usando il metodo `save()` da un punto qualsiasi a nostro piacimento.
 
-Il model, a volte, può implementare alcune logiche internamente, se queste coinvolgono solo l'entità stessa. Ad esempio, si veda il metodo `publish()` della classe `Article`.
+Il model, a volte, può implementare alcune logiche internamente, se queste coinvolgono SOLO l'entità stessa. Ad esempio, si veda il metodo `publish()` della classe `Article`.
 
 ```php
 /**
@@ -38,7 +38,7 @@ public function isPublished()
 }
 ```
 
-Le logiche, seppur minime, ci sono.
+Un po' di logica quindi, seppur minima, c'è.
 
 In altri casi è necessario solo un semplice assegnamento di una proprietà. Rimanendo sull'esempio dell'articolo, nel caso in cui ci sia il bisogno di modificare il corpo di questo, basterà un semplice
 
@@ -48,40 +48,66 @@ $article->body = "Bla bla bla...";
 
 e nulla di più.
 
-### Observer
+### Factory Methods
 
-A volte si verificano delle situazioni in cui, a fronte di un certo evento, bisogna effettuare una certa operazione.
+In applicazioni complesse vengono implementate spesso delle factory che si occupano di creare delle istanze fatte e finite di entità, in modo tale da averle già pronte come si deve in qualsiasi punto dell'applicazione, eliminando alla radice la necessità di pericolose ridondanze.
 
-Un esempio classico: i thread del forum hanno uno o più tag ad essi associati. Un tag viene cancellato, e con esso bisogna cancellare tutti i post che hanno SOLO quel tag associato (che, quindi, rimarrebbero senza alcuna associazione).
+Tuttavia, in situazioni molto semplici (come la nostra) una Factory può essere un overkill. Allo stesso modo, però bisogna evitare di ripetere il codice per la creazione di un oggetto. Come fare? Semplice, con dei factory method: dei metodi interni alla classe che la preparano "al mondo esterno".
 
-Un Observer serve esattamente a questo. Possono essere trovati tutti in `app/Domain/Observers`.
-
-### Factory
-
-Una factory si occupa di creare un model e restituirne l'istanza. Attenzione: non si occupa di salvarlo sul database. Tutto quello che fa è realizzare l'istanza, prendendo alcuni parametri in input. La scelta dei parametri non è casuale: rispecchia perfettamente le esigenze del sito stesso. Fa esattamente quello che deve fare, senza aggiungere fronzoli inutili e senza far mancare nulla.
-
-**Nota:** non sempre, per ogni model, c'è una factory che si occupa di crearne l'istanza adatta. In caso di situazioni regolari e di semplici assegnamenti di valori, infatti, è stato predisposto un metodo statico all'interno del model che si occupa del lavoro di costruzione.
-
-Esempio: `createFromName` in `Tag`.
+Ecco, ad esempio, quello della classe `Domain/User`, il nostro amministratore (o editor).
 
 ```php
-public static function createFromName($name)
-{
-    $tag = new self();
+    public static function fromNameAndEmailAndPassword($fullName, $emailAddress, $password)
+    {
+        $user = new self;
 
-    $tag->name = $name;
-    $tag->slug = Str::slug($tag->name);
+        $user->name = $fullName;
+        $user->email = $emailAddress;
+        $user->password = bcrypt($password);
 
-    return $tag;
-}
+        $user->is_confirmed = false;
+        $user->confirmation_code = sha1(microtime().$user->email);
+
+        $user->is_blocked = false;
+
+        return $user;
+    }
 ```
 
 ### Repository
 
-Il repository è la classe che si occupa di interagire con il livello sottostante, quello di persistenza. Nel caso specifico di Laravel-Italia, con un database MySQL. Il repository è una sorta di "scatola magica" che "trasforma" un model in record sul database, e viceversa. I repository hanno una serie di metodi che permettono questo lavoro di trasformazione in modo molto vicino alle necessità del sito. Anche in questo caso, non ci saranno mai metodi di troppo, o in difetto.
+Il repository è la classe che si occupa di interagire con il livello sottostante, quello di persistenza. Nel caso specifico di Laravel-Italia, con un database MySQL. Il repository è una sorta di "scatola magica" che "trasforma" un model in record sul database, e viceversa. Queste classi hanno una serie di metodi che permettono questo lavoro di trasformazione in modo molto vicino alle necessità del sito. Anche in questo caso, non ci saranno mai metodi di troppo, o in difetto.
+
+Inoltre, i repository spesso espongono dei metodi che effettuano delle operazioni ben definite, per soddisfare le esigenze di business: nel caso della classe `ArticleRepository`, ad esempio, il metodo `findBySlug` cerca un articolo in base al suo slug.
+
+> Nota: non mi dilungherò molto sui repository perchè... sono tutti documentati! Andando in `Domain/Repositories`, infatti, sarà possibile notare che ogni classe ha tutti i metodi documentati con una descrizione che spiega cosa fanno.
+
+### Comandi
+
+In alcune situazioni sono stati implementati dei comandi. Ma cosa sono i comandi, e come funzionano?
+
+Un comando non è altro che una semplice classe che rappresenta una specifica azione. Ad esempio, è possibile trovare nella nostra codebase un comando chiamato `AssignRoleToUserCommand`. Cosa fa? Semplice: rappresenta l'assegnazione di un certo ruolo ad un certo utente.
+
+Si badi alla forma: "rappresenta l'assegnazione" non vuol dire che effettua questa operazione. Ad effettuarla, infatti, è un'altra classe delegata a questa operazione, detta command handler. Nello specifico, parliamo di `AssignRoleToUserCommandHandler`.
+
+Per Laravel-Italia, in alcuni casi, ho implementato dei comandi con i relativi handler. Non si tratta di operazioni complesse (oltre all'assegnazione di un ruolo c'è il recovery ed il reset della password di un utente) ma possono essere un ottimo spunto per imparare qualcosa di nuovo.
+
+Se vuoi saperne di più, [ne ho parlato in modo abbastanza esaustivo qui](http://laravel-italia.it/articoli/implementare-un-command-bus-con-laravel-tactician).
 
 ### Controller e FormRequest
 
 Qui non ci "inventiamo" nulla di nuovo. I Controller e le FormRequest esistono già in Laravel, e qui vengono usati come ci si aspetta.
 
 Il controller non esegue altro che una certa logica relativa ad una certa route. La form request, invece, si occupa essenzialmente della validazione di una certa richiesta. Una richiesta può essere l'aggiunta di un nuovo articolo, l'aggiunta di una nuova serie, o il salvataggio di modifiche ad una categoria.
+
+> Nota: come già successo per i Repository, ogni singolo controller è stato commentato in ogni suo metodo per una maggiore facilità di comprensione. Partire dal file `app/Http/routes.php` e risalire al rispettivo controller/action può essere un ottimo punto di inizio per comprendere al meglio il sistema.
+
+### Observer
+
+A volte si verificano delle situazioni in cui, a fronte di un certo evento, bisogna effettuare una certa operazione.
+
+Un esempio classico: nel momento in cui viene cancellata una serie, c'è la necessità di cancellare anche tutti gli articoli ad essa correlati. Potremmo riscrivere il metodo `delete()` dell'entità `Series`, certo, ma non avrebbe molto senso. Non è una responsabilità della serie quella di cancellare i propri articoli!
+
+Un Observer serve esattamente a questo. Possono essere trovati tutti in `app/Domain/Observers`.
+
+> Nota: gli Observer si agganciano ai model di Eloquent. Tuttavia, ci sono alcuni eventi specifici non strettamente legati alle logiche dell'ORM. Si può accedere alla lista degli eventi (con i rispettivi handler correlati) guardando nel file `app/Providers/EventServiceProvider`.
