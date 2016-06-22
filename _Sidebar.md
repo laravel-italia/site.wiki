@@ -10,11 +10,9 @@
 * [Introduzione](Introduzione)
 * [Scelte Progettuali](Scelte-Progettuali)
 * [Funzionalità](Funzionalità)
-* [I Controller](I-Controller)
-* [I Repository](I-Repository)
+* [Chi fa Cosa?](Chi-Fa-Cosa%3F)
 
 ### Contribuire
 
 * [Prima di Tutto...](Prima-di-Tutto...)
-* [Chi fa Cosa?](Chi-Fa-Cosa%3F)
 * [Cosa c'è da Fare](Cosa-c'è-da-Fare)
