@@ -20,7 +20,7 @@ Trovando del tempo libero, finalmente, ho concentrato le mie energie sul progett
 
 Perché reinventare la ruota? Non aveva senso, visto lo scopo. Ci sarebbe stato tempo, poi, e infatti c'è stato. Così, in una settimana circa, il sito di Laravel-Italia era già online. I primi mesi sono stati usati per tradurre la documentazione (era tanta, ed ero da solo). Un'esperienza bellissima che ha portato un sacco di persone ad interessarsi al progetto.
 
-Dopo un po', si è verificata la necessità di cambiare un po' "pelle". Finalmente, Wordpress cominciava a stare stretto e la necessità di realizzare un sito ad-hoc prendeva piede sempre di più nella mia mente. Così, dopo due settimane di lavoro ad Agosto [annunciavo finalmente Laravel-Italia 2.0](http://laravel-italia.it/articoli/due-punto-zero). Stavolta, realizzato con Laravel.
+Dopo un po', si è verificata la necessità di cambiare un po' "pelle". Finalmente, Wordpress cominciava a stare stretto e la necessità di realizzare un sito ad-hoc prendeva piede sempre di più nella mia mente. Così, dopo due settimane di lavoro ad Agosto [annunciavo finalmente Laravel-Italia 2.0](http://laravel-italia.it/articoli/due-punto-zero). Stavolta, realizzato con Laravel 4.
 
 ![](images/laravel-italia-2.png)
 
@@ -38,8 +38,8 @@ Ho parlato fin troppo, vediamo di concludere. A questo punto ci si potrebbe chie
 
 > "Perchè allora una nuova versione?"
 
-Semplice: ho pensato che rendere open-source il sito stesso potesse essere **un'ottima occasione per creare qualcosa di più stabile, dove è la community stessa a proporre e proporsi per cosa serve e cosa no. E avere del codice a disposizione sarà un'ottima possibilità anche per tutti quelli che stanno iniziando e vogliono capire a cosa serve questa o quella classe, o dove e come mettere le mani in un progetto.
+Semplice: ho pensato che rendere open-source il sito stesso possa essere **un'ottima occasione per creare qualcosa di più stabile, dove sarà la community stessa a proporre e proporsi per cosa serve e cosa no**. E avere del codice a disposizione sarà un'ottima possibilità anche per tutti quelli che stanno iniziando e vogliono capire a cosa serve questa o quella classe, o dove e come mettere le mani in un progetto.
 
-E, in tutta onestà, non voglio neanche che rimanga un progetto esclusivamente mio. Si, Laravel-Italia è partito da me, ma Laravel-Italia non sono io. Siete tutti voi, e la cosa migliore per una community del genere sarebbe un coinvolgimento a 360 gradi di chiunque voglia. Per questo motivo, mettere il sito open-source è un invito alla condivisione e alla collaborazione.
+E, in tutta onestà, non voglio neanche che rimanga un progetto esclusivamente mio. Si, Laravel-Italia è partito da me, ma Laravel-Italia non sono io. Lo siete anche voi, e la cosa migliore per una community del genere è un coinvolgimento a 360 gradi di chiunque voglia partecipare. Per questo motivo, mettere il sito open-source è un invito alla condivisione e alla collaborazione.
 
 Detto questo, passiamo a parlare tecnicamente di quello che c'è e non c'è, nella prossima sezione: [Scelte Progettuali](Scelte-Progettuali).
