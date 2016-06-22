@@ -10,5 +10,5 @@ L'idea è quella di tenere un livello di qualità del codice sempre alto o comun
 ## Il Codice
 
 - Che si tratti di un bug o di una nuova feature, è **obbligatoria** la presenza di test che confermino il lavoro svolto. Il "ma funziona" non basta, ovviamente;
-- Le commit DEVONO essere atomiche il più possibile. In questo modo la code review è decisamente più semplice da portare a termine;
+- Usa dei messaggi di commit significativi, se il lavoro che stai facendo è molto corposo allora valuta anche la separazione del tutto in più commit. Velocizzerai la review;
 - Il codice deve essere pulito e deve rispettare lo [Stile di Scrittura PSR-2](http://www.php-fig.org/psr/psr-2/it/). Aiutati con [questo pre-commit hook](https://gist.github.com/jwage/b1614c96ea22ccaf68b7);
