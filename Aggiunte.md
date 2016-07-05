@@ -1,0 +1,14 @@
+In questa pagina verranno raccolte tutte quelle piccole aggiunte implementate nel periodo successivo al deploy del sito, e quindi non necessariamente documentate. Leggere questa pagina sarà semplice. 
+
+Le aggiunte verranno divise tra quelle relative al front del sito e quelle relative al pannello di amministrazione. Per ogni aggiunta verranno linkate le commit, in modo tale da vedere cosa è stato effettivamente fatto.
+
+## Pannello di Amministrazione
+
+### Schermata di Preview di un Articolo
+
+* [Aggiunta della schermata di preview](https://github.com/laravel-italia/site/commit/b7336ff7eefa502de91c646371f4088c58af5694);
+* [Redirect verso la pagina di modifica di un articolo dopo la sua creazione](https://github.com/laravel-italia/site/commit/677a418fc39ad555687f92f01446c458a42fd204);
+
+## Front del Sito
+
+Niente... per ora.
