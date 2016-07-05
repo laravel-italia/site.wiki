@@ -11,6 +11,7 @@
 * [Scelte Progettuali](Scelte-Progettuali)
 * [Funzionalità](Funzionalità)
 * [Chi fa Cosa?](Chi-Fa-Cosa%3F)
+* [Aggiunte](Aggiunte)
 
 ### Contribuire
 
