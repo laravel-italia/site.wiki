@@ -1,47 +1,6 @@
-## Installazione (Docker/LaraDock)
-
-Nel caso in cui tu voglia usare Docker, consiglio l'uso di [LaraDock](https://github.com/LaraDock/laradock) per velocizzare il processo di preparazione dell'ambiente di lavoro.
-
-Innanzitutto, clona in una cartella a piacimento il [repository](https://github.com/laravel-italia/site) del sito.
-
-```bash
-git clone https://github.com/laravel-italia/site nome_cartella
-```
-
-Clona, in un'altra cartella a piacere (il modo più veloce è come sottodirectory di quella appena creata), LaraDock.
-
-```bash
-cd nome_cartella
-git clone https://github.com/LaraDock/laradock
-```
-
-a questo punto, **cambia il valore di `DB_HOST` in `mysql` nel file `.env.example`**.
-
-Fatto questo, entra nella cartella `laradock` ed esegui il comando
-
-```bash
-docker-compose up -d nginx mysql
-```
-
-per avviare l'applicazione. Entra quindi nella shell del container Workspace tramite
-
-```bash
-docker execute -it laradock_workspace_1 bash
-```
-e da qui, esegui:
-
-```bash
-composer install
-tools/install-laradock
-```
-
-**Nota:** *allo stato attuale chiamare Composer dallo script di installazione sta dando qualche problema. La procedura verrà aggiornata a problema risolto.*
-
-Sei pronto a lavorare!
-
 ## Installazione (Vagrant/Homestead Improved)
 
-Nel caso in cui tu voglia usare Vagrant, consiglio l'uso di [Homestead Improved](https://github.com/Swader/homestead_improved), un'ottima versione modificata di Laravel Homestead ancora più semplice da usare di quella "classica".
+Per questa procedura consiglio l'uso di [Homestead Improved](https://github.com/Swader/homestead_improved), un'ottima versione modificata di Laravel Homestead ancora più semplice da usare di quella "classica".
 
 Clona nella cartella del progetto (generalmente "Project") il [repository](https://github.com/laravel-italia/site).
 
