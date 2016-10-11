@@ -1,7 +1,5 @@
 In questa sezione riporterò un po' di dettagli riguardanti le scelte effettuate in termini grafici. Un minimo indispensabile, tanto da capire su cosa si sta lavorando e non così tanto da andare fuori tema.
 
-> Importante: allo stato attuale, il template del pannello di amministrazione e quello vero e proprio del sito vengono installati in modi diversi. Il primo con Bower, il secondo con NPM. **Appena possibile verrà portato tutto "su NPM".**
-
 ## Template del Sito
 
 Il template del sito, quello che vede ogni lettore per intenderci, è stato realizzato a mano da un grafico di fiducia e da un altro programmatore che si è occupato di trasformare il PSD del grafico in pagine HTML pronte ad essere usate.
