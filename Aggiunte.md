@@ -2,6 +2,10 @@ In questa pagina verranno raccolte tutte quelle piccole feature implementate nel
 
 Come leggere questa pagina? Semplice: le aggiunte verranno divise tra quelle relative al front del sito e quelle relative al pannello di amministrazione. Per ogni aggiunta verranno linkate le commit, in modo tale da vedere cosa è stato effettivamente fatto.
 
+## Generale
+
+* [Passaggio a Laravel 5.3](https://github.com/laravel-italia/site/commit/ca3ed5619d1ce6c338853d3ab269419bfbfc333d);
+
 ## Pannello di Amministrazione
 
 ### Schermata di Preview di un Articolo
