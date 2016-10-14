@@ -14,7 +14,13 @@ ip: "192.168.4.4"
 sites:
     - map: laravel-italia.dev
       to: /home/vagrant/Code/Project/public
+
+databases:
+    - homestead
+    - homestead_testing
 ```
+
+**Nota:** il database `homestead` viene usato per lo sviluppo, `homestead_testing` per far girare i test. Assicurati che entrambi siano presenti.
 
 Dopo aver avviato la macchina ed effettuato l'accesso al suo interno via SSH (con `vagrant ssh`), da linea di comando esegui...
 
