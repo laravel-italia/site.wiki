@@ -25,3 +25,13 @@ Volevo avere la possibilità di creare, modificare o cancellare dei template da 
 ## Front del Sito
 
 Niente... per ora.
+
+## Altri
+
+### Invio degli Articoli Pubblicati su Slack
+
+Con questa implementazione, ogni giorno verranno inviati su Slack (canale #general) tutti gli articoli che sono stati pubblicati quel giorno, dalla mezzanotte al momento in cui il comando viene eseguito.
+
+* [Implementazione di un metodo ad-hoc dal repository degli articoli](https://github.com/laravel-italia/site/commit/385c07f1624bfc7409e60426e76afdee425e7499);
+* [Creazione della notifica e specifica della destinazione](https://github.com/laravel-italia/site/commit/a14a6528613114181274aafc2a8de4143c097861);
+* [Costruzione del Console Command](https://github.com/laravel-italia/site/commit/2f84a04caf4ae5228b8db13ea02d0f7ef95dd9ad);
